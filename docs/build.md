@@ -78,7 +78,7 @@ image contents without changing the label).
 | Runner images | `windows-2025-vs2026`, `macos-26`, `ubuntu-22.04` in the `os` lists |
 | CPython | `python-version` in `test.yml` and `release.yml`: 3.14.10 on every platform for builds and tests; the 3.11 floor is tested with 3.11.18 on Linux and 3.11.9 on Windows and macOS (see below). `.python-version` (3.14) is for local work only |
 | uv | `version:` of `astral-sh/setup-uv` (0.13.9) |
-| Node.js | `node-version` of `actions/setup-node` (24.22.2) |
+| Node.js | `node-version` of `actions/setup-node` (24.22.3) |
 
 The 3.11 patch version differs by platform on purpose. 3.11 only receives
 security fixes, so python.org no longer publishes new Windows and macOS

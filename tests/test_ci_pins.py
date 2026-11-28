@@ -155,7 +155,7 @@ def test_detector_rejects_floating_reference(bad: str):
         "          python-version: ${{ matrix.python-version }}",
         '        python-version: ["3.14.10", "3.11.18"]',
         '        include:\n          - os: macos-26\n            python-series: "3.11"\n            python-version: "3.11.9"',
-        "          node-version: 24.22.2",
+        "          node-version: 24.22.3",
         "        run: uv sync --frozen --extra dev",
         "      - uses: astral-sh/setup-uv@" + "0" * 40 + '\n        with:\n          version: "0.13.9"',
         "      # pip install is only mentioned in a comment",
