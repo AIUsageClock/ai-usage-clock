@@ -10,6 +10,8 @@ from aiusageclock.models import SnapshotStatus, UsageMetric, UsageSnapshot
 
 FIXTURES = Path(__file__).parent / "fixtures" / "local_usage"
 UTC = timezone.utc
+# After the last reading (15:55) so the import covers it, before the 16:00 reset.
+NOW = datetime(2026, 9, 10, 15, 56, tzinfo=UTC)
 
 
 def _local(dt: datetime) -> str:
@@ -29,7 +31,7 @@ def _service(tmp_path) -> LocalUsageService:
     config.local_usage.claude.account_id = "claude"
     config.local_usage.claude.log_root = str(claude)
     config.local_usage.codex.enabled = False
-    return LocalUsageService(config, base_dir=tmp_path / "data")
+    return LocalUsageService(config, base_dir=tmp_path / "data", now=lambda: NOW)
 
 
 def test_import_updates_live_claude_summary_from_noted_periods(tmp_path):
@@ -50,6 +52,25 @@ def test_import_updates_live_claude_summary_from_noted_periods(tmp_path):
         assert not summary.closed
         assert sum(u.tokens.output for u in summary.usage) == 1136
         assert summary.flags == set()
+    finally:
+        service.shutdown()
+
+
+def test_summaries_are_stamped_with_the_injected_clock(tmp_path):
+    service = _service(tmp_path)
+    record = PeriodRecord(
+        "claude", "Session",
+        _local(datetime(2026, 9, 10, 16, 0, tzinfo=UTC)),
+        _local(datetime(2026, 9, 10, 11, 30, tzinfo=UTC)),
+        _local(datetime(2026, 9, 10, 15, 55, tzinfo=UTC)),
+        20,
+    )
+    try:
+        service.note_claude_periods("claude", [record], [])
+        service.run_sync()
+
+        [summary] = load_summaries(service.store, "claude")
+        assert summary.updated_at == NOW
     finally:
         service.shutdown()
 

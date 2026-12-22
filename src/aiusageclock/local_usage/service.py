@@ -47,9 +47,18 @@ class LocalUsageService(QObject):
     import_started = pyqtSignal(str)  # INCREMENTAL or BACKFILL
     import_finished = pyqtSignal(object)  # list[ProviderImportResult]
 
-    def __init__(self, config: Config, base_dir: Path | None = None, parent=None):
+    def __init__(
+        self,
+        config: Config,
+        base_dir: Path | None = None,
+        parent=None,
+        now: Callable[[], datetime] | None = None,
+    ):
         super().__init__(parent)
         self._config = config
+        # Wall clock for import stamps and coverage, retention, window summaries
+        # and "start from now".
+        self._now = now or (lambda: datetime.now(timezone.utc))
         self._path = database_path(base_dir)
         self._store: UsageStore | None = UsageStore(self._path)
         self._lock = threading.Lock()
@@ -165,7 +174,7 @@ class LocalUsageService(QObject):
         return self.request_import(BACKFILL)
 
     def start_from_now(self, providers: tuple[str, ...] = PROVIDERS) -> None:
-        stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        stamp = self._now().isoformat(timespec="seconds")
         for provider in providers:
             settings = provider_config(self._config, provider)
             if settings.start_from is None:
@@ -249,6 +258,7 @@ class LocalUsageService(QObject):
             claude_current=current,
             claude_closed=closed,
             history=history,
+            now=self._now(),
         )
 
     def _on_progress(self, done: int, total: int) -> None:
@@ -262,7 +272,9 @@ class LocalUsageService(QObject):
         store = self.store
         results: list[ProviderImportResult] = []
         try:
-            importer = LogImporter(store, cancel=self._cancel, progress=self._on_progress)
+            importer = LogImporter(
+                store, cancel=self._cancel, progress=self._on_progress, now=self._now
+            )
             results = importer.run(self.sources())
             for hook in list(self.after_import):
                 try:
@@ -270,7 +282,7 @@ class LocalUsageService(QObject):
                 except Exception:  # noqa: BLE001
                     log.exception("local usage after-import hook failed")
             # Summaries first: they copy the usage of windows about to be pruned.
-            store.prune()
+            store.prune(self._now())
         except Exception:  # noqa: BLE001
             log.exception("local usage %s import failed", kind)
         finally:
