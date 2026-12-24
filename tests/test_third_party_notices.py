@@ -354,9 +354,11 @@ def test_every_archived_file_is_used_by_an_entry():
         for entry in component.licenses
     }
     assert cpython == set(CPYTHON_COMPONENT_SHA256)
-    # (the license texts of the Rust crates have a test of their own, below)
+    # (the license texts of the Rust crates and of Qt WebEngine have tests of their own)
     assert {
-        path.name for path in ARCHIVED_DIR.glob("*.txt") if not path.name.startswith("rust-")
+        path.name
+        for path in ARCHIVED_DIR.glob("*.txt")
+        if not path.name.startswith(("rust-", "qtwebengine-", "spdx-"))
     } == used | cpython
 
 
@@ -2138,7 +2140,11 @@ def test_the_cpython_components_fail_loudly_when_an_archived_file_is_unusable(tm
 # One Apache License text, one copy of each MIT/BSD wording, no GPL text that a
 # file only reproduces, no history of Python, and the copyleft source offer.
 
-BYTE_BUDGET = 200_000  # the Windows output was 321,185 bytes before, 168,980 after
+# The Windows output was 321,185 bytes before the cuts and 168,980 after them.
+# Measured on Windows on 2026-12-24: 414,304 bytes with the section of the
+# components inside Qt WebEngine and the LGPL texts it refers to, 182,752 bytes
+# without them. The budget is 6.2% above the first number.
+BYTE_BUDGET = 440_000
 
 
 @pytest.fixture(scope="module")
@@ -2478,7 +2484,11 @@ def test_the_real_pyinstaller_entries_keep_the_exception_and_drop_the_gpl_text(r
         "The PyInstaller Community Hooks are licensed under the terms of the GNU General\n"
         "Public License"
     ) in text
-    # The GPL 2 text is gone: its title, preamble and terms.
+    # The GPL 2 text is gone: its title, preamble and terms. (The LGPL texts of
+    # the Qt WebEngine section share some of those words.)
+    for standard in notices.load_qtwebengine_data().standard_texts.values():
+        assert standard in text
+        text = text.replace(standard, "")
     assert "Version 2, June 1991" not in text
     assert "TERMS AND CONDITIONS FOR COPYING, DISTRIBUTION AND MODIFICATION" not in text
     assert text.count("[The full text of the GNU General Public License, version 2") == 2

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- `THIRD_PARTY_NOTICES.txt` now lists the third-party components inside Qt WebEngine with their licenses, copyright lines and license texts, instead of only pointing to the Qt website.
+
 ## 1.2.0 - 2026-11-28
 
 ### Added

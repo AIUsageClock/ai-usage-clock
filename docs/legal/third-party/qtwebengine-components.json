@@ -1,0 +1,2198 @@
+{
+ "schema": 1,
+ "purpose": "License data of the third-party components inside Qt WebEngine (PyQt6-WebEngine-Qt6), read by tools/write_third_party_notices.py, which writes them into THIRD_PARTY_NOTICES.txt. The build stops when the installed Qt WebEngine is not 'qtwebengine_version'. To upgrade: (1) take the component list from the Qt WebEngine licensing page of the new version and, for each component, the license block of its page ('source_url'), entities decoded. (2) Replace a long standard license text (Apache 2.0, LGPL 2.0, LGPL 2.1, with its 'How to Apply' appendix) by the line '[<SPDX id>: see \"Shared license texts\".]', list the id in 'shared_texts', and keep every other wording as it is; a component that is left with nothing but that line gets the obligation 'shared' and no text file. (3) Look up NOTICE files and whatever the Qt page leaves out (copyright lines, extra licenses such as MySpell) in qt/qtwebengine-chromium at the commit of the new Qt WebEngine tag, and update 'qtwebengine_chromium_commit'. (4) The Qt page doubly encodes the name of one ffmpeg author; correct it (see 'text_note'). (5) hunspell is offered under MPL 1.1, GPL 2.0 or LGPL 2.1; the LGPL 2.1 is chosen, because its text is in the shared section for other components anyway. (6) Update the version, the text files and their sha256. The Qt documentation had no address for a fixed version (checked 2026-12-24), so 'source' and 'source_url' move to newer versions: 'qtwebengine_version' and 'qtwebengine_chromium_commit' are what this data is pinned to.",
+ "obligation_values": {
+  "text": "the component's own license wording is printed (identical wordings once), with copyright lines the text does not carry, a notice and a note, if any",
+  "shared": "a standard license text of 'shared_texts' is printed once under 'Shared license texts'; the component lists its copyright lines, a note, a notice and a text of its own, if any",
+  "shared-apache": "Apache-2.0; listed by name with copyright lines and a notice, the license text is printed once under 'Shared license texts'",
+  "public-domain": "listed by name only"
+ },
+ "completed_from_note": "'completed_from' of a component lists the addresses of what its Qt page leaves out and was taken from the source code instead. It is evidence for the reader of this file and is not printed.",
+ "qtwebengine_version": "6.140.0",
+ "qt_documentation": "Qt WebEngine 6.140.0",
+ "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-licensing.html",
+ "qtwebengine_chromium_commit": "e2b413ea3e2dc3c533335e12297abfda95b26cfa",
+ "text_note": "The qtwebengine-* texts are copies of the license blocks of the Qt documentation page of each component (entities decoded, long standard texts replaced by a line that points to the shared section; one file for components with the same text), except the MySpell text, which is from qtwebengine-chromium. The spdx-* texts are from spdx/license-list-data. The doubly encoded name of one ffmpeg author on the Qt page is corrected, so that line differs from the page.",
+ "components": [
+  {
+   "name": "@puppeteer/replay",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-puppeteer-replay.html"
+  },
+  {
+   "name": "@vscode/web-custom-data",
+   "version": null,
+   "chosen": "MIT",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) Microsoft Corporation."
+   ],
+   "license_text_file": "qtwebengine-vscode-web-custom-data-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-vscode-web-custom-data.html"
+  },
+  {
+   "name": "Abseil",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-abseil.html"
+  },
+  {
+   "name": "Acorn, a tiny, fast JavaScript parser written in JavaScript.",
+   "version": null,
+   "chosen": "MIT",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (C) 2012-2022 by various contributors (see AUTHORS)"
+   ],
+   "license_text_file": "qtwebengine-acorn-a-tiny-fast-javascript-parser-writ-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-acorn-a-tiny-fast-javascript-parser-written-in-javascript.html"
+  },
+  {
+   "name": "Alliance for Open Media Video Codec",
+   "version": null,
+   "chosen": "Alliance-for-Open-Media-Patent, BSD-2-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2016, Alliance for Open Media. All rights reserved."
+   ],
+   "license_text_file": "qtwebengine-alliance-for-open-media-video-codec-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-alliance-for-open-media-video-codec.html"
+  },
+  {
+   "name": "Almost Native Graphics Layer Engine",
+   "version": null,
+   "chosen": "BSD",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2018 The ANGLE Project Authors."
+   ],
+   "license_text_file": "qtwebengine-almost-native-graphics-layer-engine-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-almost-native-graphics-layer-engine.html"
+  },
+  {
+   "name": "Android Explicit Synchronization",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-android-explicit-synchronization.html"
+  },
+  {
+   "name": "Anti-Grain Geometry",
+   "version": null,
+   "chosen": "MIT",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (C) 2002-2005 Maxim Shemanarev (McSeem)"
+   ],
+   "license_text_file": "qtwebengine-anti-grain-geometry-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-anti-grain-geometry.html"
+  },
+  {
+   "name": "BoringSSL",
+   "version": null,
+   "chosen": "MIT, BSD-3-Clause, OpenSSL, ISC, SSLeay",
+   "obligation": "text",
+   "shared_texts": [
+    "Apache-2.0"
+   ],
+   "copyright_lines": [
+    "Copyright (c) 2009 The Go Authors. All rights reserved."
+   ],
+   "license_text_file": "qtwebengine-boringssl-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-boringssl.html"
+  },
+  {
+   "name": "Brotli",
+   "version": null,
+   "chosen": "MIT",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2009, 2010, 2013-2016 by the Brotli Authors."
+   ],
+   "license_text_file": "qtwebengine-brotli-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-brotli.html"
+  },
+  {
+   "name": "C++ Big Interger Library",
+   "version": null,
+   "chosen": "Public domain",
+   "obligation": "public-domain",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-c-big-interger-library.html"
+  },
+  {
+   "name": "C++ Signal/Slot Library",
+   "version": null,
+   "chosen": "Public domain",
+   "obligation": "public-domain",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-c-signal-slot-library.html"
+  },
+  {
+   "name": "CRC32C",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2017, The CRC32C Authors."
+   ],
+   "license_text_file": "qtwebengine-crc32c-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-crc32c.html"
+  },
+  {
+   "name": "CSP Evaluator Core Library, a tool that allows developers to check if a Content Security Policy (CSP) serves as mitigation against XSS attacks",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-csp-evaluator-core-library-a-tool-that-allows-developers-to-check-if-a-content-security-policy-csp-serves-as-mitigation-against-xss-attacks.html"
+  },
+  {
+   "name": "Chromium License",
+   "version": null,
+   "chosen": "BSD",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2015 The Chromium Authors"
+   ],
+   "license_text_file": "qtwebengine-chromium-license-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-chromium-global.html"
+  },
+  {
+   "name": "CityHash",
+   "version": null,
+   "chosen": "MIT",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2011 Google, Inc."
+   ],
+   "license_text_file": "qtwebengine-cityhash-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-cityhash.html"
+  },
+  {
+   "name": "CodeMirror 5",
+   "version": null,
+   "chosen": "MIT",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (C) 2017 by Marijn Haverbeke <marijnh@gmail.com> and others"
+   ],
+   "license_text_file": "qtwebengine-codemirror-5-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-codemirror-5.html"
+  },
+  {
+   "name": "CodeMirror 6",
+   "version": null,
+   "chosen": "MIT",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (C) 2018-2021 by Marijn Haverbeke <marijnh@gmail.com> and others"
+   ],
+   "license_text_file": "qtwebengine-codemirror-6-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-codemirror-6.html"
+  },
+  {
+   "name": "Compact Encoding Detection",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-compact-encoding-detection.html"
+  },
+  {
+   "name": "Compact Language Detector v3",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2016 Google Inc.  All rights reserved.",
+    "Copyright 2016, Google Inc."
+   ],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-compact-language-detector-v3.html"
+  },
+  {
+   "name": "Crashpad",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-crashpad.html"
+  },
+  {
+   "name": "Dawn",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2017-2023 The Dawn & Tint Authors"
+   ],
+   "license_text_file": "qtwebengine-dawn-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-dawn.html"
+  },
+  {
+   "name": "Devtools-Frontend",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2014 The Chromium Authors. All rights reserved."
+   ],
+   "license_text_file": "qtwebengine-devtools-frontend-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-devtools-frontend.html"
+  },
+  {
+   "name": "Emoji Segmenter",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-emoji-segmenter.html"
+  },
+  {
+   "name": "Expat XML Parser",
+   "version": null,
+   "chosen": "MIT",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 1998-2000 Thai Open Source Software Center Ltd and Clark Cooper",
+    "Copyright (c) 2001-2025 Expat maintainers"
+   ],
+   "license_text_file": "qtwebengine-expat-xml-parser-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-expat-xml-parser.html"
+  },
+  {
+   "name": "FP16",
+   "version": null,
+   "chosen": "MIT",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2017 Facebook Inc.",
+    "Copyright (c) 2017 Georgia Institute of Technology",
+    "Copyright 2019 Google LLC"
+   ],
+   "license_text_file": "qtwebengine-fp16-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-fp16.html"
+  },
+  {
+   "name": "Fiat-Crypto: Synthesizing Correct-by-Construction Code for Cryptographic Primitives",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2015-2020 the fiat-crypto authors (see the AUTHORS file)"
+   ],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-fiat-crypto-synthesizing-correct-by-construction-code-for-cryptographic-primitives.html"
+  },
+  {
+   "name": "FlatBuffers",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2014 Google Inc."
+   ],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-flatbuffers.html"
+  },
+  {
+   "name": "General Purpose FFT (Fast Fourier/Cosine/Sine Transform) Package",
+   "version": null,
+   "chosen": "LicenseRef-takuya-ooura",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright Takuya OOURA, 1996-2001"
+   ],
+   "license_text_file": "qtwebengine-general-purpose-fft-fast-fourier-cosine-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-general-purpose-fft-fast-fourier-cosine-sine-transform-package.html"
+  },
+  {
+   "name": "Google Double Conversion",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2006-2011, the V8 project authors. All rights reserved."
+   ],
+   "license_text_file": "qtwebengine-google-double-conversion-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-google-double-conversion.html"
+  },
+  {
+   "name": "Headers for the Windows 10 WebAuthn API (webauthn.dll)",
+   "version": null,
+   "chosen": "MIT",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) Microsoft Corporation. All rights reserved."
+   ],
+   "license_text_file": "qtwebengine-headers-for-the-windows-10-webauthn-api-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-headers-for-the-windows-10-webauthn-api-webauthn-dll.html"
+  },
+  {
+   "name": "Highway: C++ library for SIMD",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-highway-c-library-for-simd.html"
+  },
+  {
+   "name": "Implementation of WebDriver BiDi standard",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-implementation-of-webdriver-bidi-standard.html"
+  },
+  {
+   "name": "In line A-law and u-law conversion routines",
+   "version": null,
+   "chosen": "Custom license",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (C) 2001 Steve Underwood"
+   ],
+   "license_text_file": "qtwebengine-in-line-a-law-and-u-law-conversion-routi-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-in-line-a-law-and-u-law-conversion-routines.html"
+  },
+  {
+   "name": "Ink",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-ink.html"
+  },
+  {
+   "name": "Ink Stroke Modeler",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-ink-stroke-modeler.html"
+  },
+  {
+   "name": "LZMA SDK",
+   "version": null,
+   "chosen": "Public domain",
+   "obligation": "public-domain",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-lzma-sdk.html"
+  },
+  {
+   "name": "LevelDB: A Fast Persistent Key-Value Store",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2011 The LevelDB Authors. All rights reserved."
+   ],
+   "license_text_file": "qtwebengine-leveldb-a-fast-persistent-key-value-stor-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-leveldb-a-fast-persistent-key-value-store.html"
+  },
+  {
+   "name": "Libtess2",
+   "version": null,
+   "chosen": "SGI-B-2.0",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (C) [dates of first publication] Silicon Graphics, Inc."
+   ],
+   "license_text_file": "qtwebengine-libtess2-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-libtess2.html"
+  },
+  {
+   "name": "Lighthouse",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2014 Google Inc."
+   ],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-lighthouse.html"
+  },
+  {
+   "name": "Lighthouse i18n.js",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2014 Google Inc."
+   ],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-lighthouse-i18n-js.html"
+  },
+  {
+   "name": "Lit",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2017 Google LLC. All rights reserved."
+   ],
+   "license_text_file": "qtwebengine-lit-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-lit.html"
+  },
+  {
+   "name": "Marked",
+   "version": null,
+   "chosen": "BSD-3-Clause, MIT",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2011-2018, Christopher Jeffrey (https://github.com/chjj/)",
+    "Copyright © 2004, John Gruber"
+   ],
+   "license_text_file": "qtwebengine-marked-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-marked.html"
+  },
+  {
+   "name": "Material color utilities",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-material-color-utilities.html"
+  },
+  {
+   "name": "Metrics Protos",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2015 The Chromium Authors"
+   ],
+   "license_text_file": "qtwebengine-metrics-protos-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-metrics-protos.html"
+  },
+  {
+   "name": "OTS (OpenType Sanitizer)",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2009-2017 The OTS Authors. All rights reserved."
+   ],
+   "license_text_file": "qtwebengine-ots-opentype-sanitizer-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-ots-opentype-sanitizer.html"
+  },
+  {
+   "name": "One Euro Filter",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2019 Inria"
+   ],
+   "license_text_file": "qtwebengine-one-euro-filter-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-one-euro-filter.html"
+  },
+  {
+   "name": "PDFium",
+   "version": null,
+   "chosen": "BSD",
+   "obligation": "text",
+   "shared_texts": [
+    "Apache-2.0"
+   ],
+   "copyright_lines": [
+    "Copyright 2014 The PDFium Authors"
+   ],
+   "license_text_file": "qtwebengine-pdfium-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-pdfium.html"
+  },
+  {
+   "name": "PFFFT: a pretty fast FFT.",
+   "version": null,
+   "chosen": "pffft",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2013  Julien Pommier ( pommier@modartt.com )",
+    "Copyright (c) 2004 the University Corporation for Atmospheric Research (\"UCAR\"). All rights reserved."
+   ],
+   "license_text_file": "qtwebengine-pffft-a-pretty-fast-fft-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-pffft-a-pretty-fast-fft.html"
+  },
+  {
+   "name": "Paul Hsieh's SuperFastHash",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2010, Paul Hsieh"
+   ],
+   "license_text_file": "qtwebengine-paul-hsieh-s-superfasthash-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-paul-hsieh-x27-s-superfasthash.html"
+  },
+  {
+   "name": "Perfetto",
+   "version": null,
+   "chosen": "blessing, BSD-3-Clause, Apache-2.0",
+   "obligation": "text",
+   "shared_texts": [
+    "Apache-2.0"
+   ],
+   "copyright_lines": [
+    "Copyright (c) 2017, The Android Open Source Project",
+    "Copyright 2015 The Chromium Authors",
+    "Copyright 2002 Niels Provos <provos@citi.umich.edu>"
+   ],
+   "license_text_file": "qtwebengine-perfetto-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-perfetto.html"
+  },
+  {
+   "name": "Polymer",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2012 The Polymer Authors. All rights reserved."
+   ],
+   "license_text_file": "qtwebengine-polymer-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-polymer.html"
+  },
+  {
+   "name": "Private Join and Compute subset",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-private-join-and-compute-subset.html"
+  },
+  {
+   "name": "Protocol Buffers",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2008 Google Inc.  All rights reserved."
+   ],
+   "license_text_file": "qtwebengine-protocol-buffers-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-protocol-buffers.html"
+  },
+  {
+   "name": "Protocol Buffers (javascript)",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2022, Google Inc."
+   ],
+   "license_text_file": "qtwebengine-protocol-buffers-javascript-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-protocol-buffers-javascript.html"
+  },
+  {
+   "name": "Puppeteer Core",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2017 Google Inc."
+   ],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-puppeteer-core.html"
+  },
+  {
+   "name": "QUICHE",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2015 The Chromium Authors. All rights reserved."
+   ],
+   "license_text_file": "qtwebengine-quiche-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-quiche.html"
+  },
+  {
+   "name": "Recurrent neural network for audio noise reduction",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2017, Mozilla",
+    "Copyright (c) 2007-2017, Jean-Marc Valin",
+    "Copyright (c) 2005-2017, Xiph.Org Foundation",
+    "Copyright (c) 2003-2004, Mark Borgerding"
+   ],
+   "license_text_file": "qtwebengine-recurrent-neural-network-for-audio-noise-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-recurrent-neural-network-for-audio-noise-reduction.html"
+  },
+  {
+   "name": "SPIR-V Headers",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-spir-v-headers.html"
+  },
+  {
+   "name": "SPIR-V Tools",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-spir-v-tools.html"
+  },
+  {
+   "name": "Search Engines resources",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2015 The Chromium Authors"
+   ],
+   "license_text_file": "qtwebengine-chromium-license-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-search-engines-resources.html"
+  },
+  {
+   "name": "Selenium Atoms",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2022 Software Freedom Conservancy (SFC)"
+   ],
+   "license_text_file": null,
+   "notice": "Copyright 2011-2023 Software Freedom Conservancy\nCopyright 2004-2011 Selenium committers",
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-selenium-atoms.html",
+   "completed_from": [
+    "https://raw.githubusercontent.com/SeleniumHQ/selenium/bd5cbe5b3a3e60b5970d8168474dd69a996c392c/NOTICE"
+   ]
+  },
+  {
+   "name": "Sizzle",
+   "version": null,
+   "chosen": "MIT",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2009 John Resig"
+   ],
+   "license_text_file": "qtwebengine-sizzle-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-sizzle.html"
+  },
+  {
+   "name": "Snappy: A fast compressor/decompressor",
+   "version": null,
+   "chosen": "BSD-3-Clause, CC-BY-4.0, MIT, CC-BY-3.0",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2011, Google Inc."
+   ],
+   "license_text_file": "qtwebengine-snappy-a-fast-compressor-decompressor-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-snappy-a-fast-compressor-decompressor.html"
+  },
+  {
+   "name": "Speech Dispatcher",
+   "version": null,
+   "chosen": "LGPL-2.1",
+   "obligation": "shared",
+   "shared_texts": [
+    "LGPL-2.1-only"
+   ],
+   "copyright_lines": [
+    "Copyright (C) 2001, 2002, 2003, 2004 Brailcom, o.p.s.",
+    "Copyright (C) 2001, 2002, 2003 Brailcom, o.p.s."
+   ],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-speech-dispatcher.html",
+   "completed_from": [
+    "https://github.com/qt/qtwebengine-chromium/blob/e2b413ea3e2dc3c533335e12297abfda95b26cfa/chromium/third_party/speech-dispatcher/libspeechd.h",
+    "https://github.com/qt/qtwebengine-chromium/blob/e2b413ea3e2dc3c533335e12297abfda95b26cfa/chromium/third_party/speech-dispatcher/speechd_types.h",
+    "https://github.com/qt/qtwebengine-chromium/blob/e2b413ea3e2dc3c533335e12297abfda95b26cfa/chromium/third_party/speech-dispatcher/COPYING.LGPL",
+    "https://github.com/qt/qtwebengine-chromium/blob/e2b413ea3e2dc3c533335e12297abfda95b26cfa/chromium/third_party/speech-dispatcher/README.chromium"
+   ]
+  },
+  {
+   "name": "The Chromium Project",
+   "version": null,
+   "chosen": "BSD 3-clause \"New\" or \"Revised\" License",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2015 The Chromium Authors"
+   ],
+   "license_text_file": "qtwebengine-chromium-license-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-the-chromium-project.html"
+  },
+  {
+   "name": "The Diff Match and Patch libraries offer robust algorithms to perform the operations required for synchronizing plain text.",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-the-diff-match-and-patch-libraries-offer-robust-algorithms-to-perform-the-operations-required-for-synchronizing-plain-text.html"
+  },
+  {
+   "name": "The ITU G.722 codec, encode and decode part.",
+   "version": null,
+   "chosen": "Custom license",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (C) 2005 Steve Underwood",
+    "Copyright (c) CMU 1993"
+   ],
+   "license_text_file": "qtwebengine-the-itu-g-722-codec-encode-and-decode-pa-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-the-itu-g-722-codec-encode-and-decode-part.html"
+  },
+  {
+   "name": "URI Template Parser",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-uri-template-parser.html"
+  },
+  {
+   "name": "URL Pattern Library",
+   "version": null,
+   "chosen": "MIT",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2020 The Chromium Authors",
+    "Copyright (c) 2014 Blake Embrey (hello@blakeembrey.com)"
+   ],
+   "license_text_file": "qtwebengine-url-pattern-library-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-url-pattern-library.html"
+  },
+  {
+   "name": "V8 fork of fdlibm",
+   "version": null,
+   "chosen": "SunPro",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (C) 1993-2004 by Sun Microsystems, Inc. All rights reserved."
+   ],
+   "license_text_file": "qtwebengine-v8-fork-of-fdlibm-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-v8-fork-of-fdlibm.html"
+  },
+  {
+   "name": "Volk Meta loader for Vulkan API",
+   "version": null,
+   "chosen": "MIT",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2018-2019 Arseny Kapoulkine"
+   ],
+   "license_text_file": "qtwebengine-volk-meta-loader-for-vulkan-api-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-volk-meta-loader-for-vulkan-api.html"
+  },
+  {
+   "name": "Vulkan API headers",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-vulkan-api-headers.html"
+  },
+  {
+   "name": "Vulkan Loader Components",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-vulkan-loader-components.html"
+  },
+  {
+   "name": "VulkanMemoryAllocator",
+   "version": null,
+   "chosen": "MIT",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2017-2022 Advanced Micro Devices, Inc. All rights reserved."
+   ],
+   "license_text_file": "qtwebengine-vulkanmemoryallocator-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-vulkanmemoryallocator.html"
+  },
+  {
+   "name": "Wasmparser",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-wasmparser.html"
+  },
+  {
+   "name": "Web Vitals",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2020 Google LLC"
+   ],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-web-vitals.html"
+  },
+  {
+   "name": "WebKit",
+   "version": null,
+   "chosen": "BSD and LGPL v2 and LGPL v2.1",
+   "obligation": "text",
+   "shared_texts": [
+    "LGPL-2.1-only",
+    "LGPL-2.0-only"
+   ],
+   "copyright_lines": [
+    "Copyright (c) 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007 Alexander Kellett, Alexey Proskuryakov, Alex Mathews, Allan Sandfeld Jensen, Alp Toker, Anders Carlsson, Andrew Wellington, Antti Koivisto, Apple Inc., Arthur Langereis, Baron Schwartz, Bjoern Graf, Brent Fulgham, Cameron Zwarich, Charles Samuels, Christian Dywan, Collabora Ltd., Cyrus Patel, Daniel Molkentin, Dave Maclachlan, David Smith, Dawit Alemayehu, Dirk Mueller, Dirk Schulze, Don Gibson, Enrico Ros, Eric Seidel, Frederik Holljen, Frerich Raabe, Friedmann Kleint, George Staikos, Google Inc., Graham Dennis, Harri Porten, Henry Mason, Hiroyuki Ikezoe, Holger Hans Peter Freyther, IBM, James G. Speth, Jan Alonzo, Jean-Loup Gailly, John Reis, Jonas Witt, Jon Shier, Jonas Witt, Julien Chaffraix, Justin Haygood, Kevin Ollivier, Kevin Watters, Kimmo Kinnunen, Kouhei Sutou, Krzysztof Kowalczyk, Lars Knoll, Luca Bruno, Maks Orlovich, Malte Starostik, Mark Adler, Martin Jones, Marvin Decker, Matt Lilek, Michael Emmel, Mitz Pettel, mozilla.org, Netscape Communications Corporation, Nicholas Shanks, Nikolas Zimmermann, Nokia, Oliver Hunt, Opened Hand, Paul Johnston, Peter Kelly, Pioneer Research Center USA, Rich Moore, Rob Buis, Robin Dunn, Ronald Tschalär, Samuel Weinig, Simon Hausmann, Staikos Computing Services Inc., Stefan Schimanski, Symantec Corporation, The Dojo Foundation, The Karbon Developers, Thomas Boyer, Tim Copperfield, Tobias Anton, Torben Weis, Trolltech, University of Cambridge, Vaclav Slavik, Waldo Bastian, Xan Lopez, Zack Rusin"
+   ],
+   "license_text_file": "qtwebengine-webkit-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-webkit.html"
+  },
+  {
+   "name": "WebM container parser and writer.",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2010, Google Inc. All rights reserved."
+   ],
+   "license_text_file": "qtwebengine-webm-container-parser-and-writer-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-webm-container-parser-and-writer.html"
+  },
+  {
+   "name": "WebP image encoder/decoder",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2010, Google Inc. All rights reserved."
+   ],
+   "license_text_file": "qtwebengine-webm-container-parser-and-writer-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-webp-image-encoder-decoder.html"
+  },
+  {
+   "name": "WebRTC",
+   "version": null,
+   "chosen": "BSD",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2011, The WebRTC project authors. All rights reserved."
+   ],
+   "license_text_file": "qtwebengine-webrtc-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-webrtc.html"
+  },
+  {
+   "name": "Wicked Good XPath",
+   "version": null,
+   "chosen": "MIT",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2007 Cybozu Labs, Inc.",
+    "Copyright (c) 2012 Google Inc."
+   ],
+   "license_text_file": "qtwebengine-wicked-good-xpath-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-wicked-good-xpath.html"
+  },
+  {
+   "name": "Wuffs (Wrangling Untrusted File Formats Safely)",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-wuffs-wrangling-untrusted-file-formats-safely.html"
+  },
+  {
+   "name": "Zstandard",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved."
+   ],
+   "license_text_file": "qtwebengine-zstandard-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-zstandard.html"
+  },
+  {
+   "name": "cpuinfo",
+   "version": null,
+   "chosen": "BSD-2-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2019 Google LLC",
+    "Copyright (c) 2017-2018 Facebook Inc.",
+    "Copyright (C) 2012-2017 Georgia Institute of Technology",
+    "Copyright (C) 2010-2012 Marat Dukhan"
+   ],
+   "license_text_file": "qtwebengine-cpuinfo-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-cpuinfo.html"
+  },
+  {
+   "name": "d3",
+   "version": null,
+   "chosen": "ISC",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2010-2023 Mike Bostock"
+   ],
+   "license_text_file": "qtwebengine-d3-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-d3.html"
+  },
+  {
+   "name": "dav1d is an AV1 decoder :)",
+   "version": null,
+   "chosen": "BSD-2-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright © 2018, VideoLAN and dav1d authors"
+   ],
+   "license_text_file": "qtwebengine-dav1d-is-an-av1-decoder-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-dav1d-is-an-av1-decoder-.html"
+  },
+  {
+   "name": "dragonbox",
+   "version": null,
+   "chosen": "BSL-1.0",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2020-2024 Junekey Jeon"
+   ],
+   "license_text_file": "qtwebengine-dragonbox-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-dragonbox.html",
+   "completed_from": [
+    "https://github.com/qt/qtwebengine-chromium/blob/e2b413ea3e2dc3c533335e12297abfda95b26cfa/chromium/third_party/dragonbox/src/include/dragonbox/dragonbox.h",
+    "https://github.com/qt/qtwebengine-chromium/blob/e2b413ea3e2dc3c533335e12297abfda95b26cfa/chromium/third_party/dragonbox/src/LICENSE-Boost",
+    "https://github.com/qt/qtwebengine-chromium/blob/e2b413ea3e2dc3c533335e12297abfda95b26cfa/chromium/third_party/dragonbox/README.chromium"
+   ]
+  },
+  {
+   "name": "fast_float",
+   "version": null,
+   "chosen": "MIT",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2021 The fast_float authors"
+   ],
+   "license_text_file": "qtwebengine-fast-float-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-fast-float.html"
+  },
+  {
+   "name": "ffmpeg",
+   "version": null,
+   "chosen": "bsd-2-clause, bsd-3-clause, isc, lgpl-2.1, mit",
+   "obligation": "text",
+   "shared_texts": [
+    "LGPL-2.1-only"
+   ],
+   "copyright_lines": [
+    "Copyright © 2025 Tristan Matthews",
+    "Partly based on h264_pred.c Copyright (c) 2023 SiFive, Inc.",
+    "Copyright © 2024 Rémi Denis-Courmont.",
+    "Copyright © 2025 Rémi Denis-Courmont.",
+    "Copyright (c) 2024 J. Dekker <jdek@itanimul.li>",
+    "Copyright (c) 2024 Niklas Haas",
+    "Copyright (C) 2005  Matthieu CASTET, Alex Beregszaszi",
+    "Copyright (C) 2005-2024 x264 project",
+    "Copyright (c) 2012 MIPS Technologies, Inc., California.",
+    "Copyright (C) 2005  Michael Ahlberg, Måns Rullgård"
+   ],
+   "license_text_file": "qtwebengine-ffmpeg-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-ffmpeg.html"
+  },
+  {
+   "name": "fft",
+   "version": null,
+   "chosen": "Custom license",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright(c)1995,97 Mark Olesen <olesen@me.QueensU.CA>"
+   ],
+   "license_text_file": "qtwebengine-fft-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-fft.html"
+  },
+  {
+   "name": "flac",
+   "version": null,
+   "chosen": "BSD",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (C) 2000-2009  Josh Coalson",
+    "Copyright (C) 2011-2022  Xiph.Org Foundation"
+   ],
+   "license_text_file": "qtwebengine-flac-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-flac.html"
+  },
+  {
+   "name": "fontconfig",
+   "version": null,
+   "chosen": "public-domain-md5, MIT-Modern-Variant, HPND-sell-variant, MIT",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright © 2000,2001,2002,2003,2004,2006,2007 Keith Packard",
+    "Copyright © 2005 Patrick Lam",
+    "Copyright © 2007 Dwayne Bailey and Translate.org.za",
+    "Copyright © 2009 Roozbeh Pournader",
+    "Copyright © 2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020 Red Hat, Inc.",
+    "Copyright © 2008 Danilo Šegan",
+    "Copyright © 2012 Google, Inc.",
+    "© 2019 Unicode®, Inc.",
+    "Copyright © 2007  Chris Wilson",
+    "Copyright © 2009,2010  Red Hat, Inc.",
+    "Copyright © 2011,2012,2013  Google, Inc.",
+    "Copyright © 2002-2003 by Juliusz Chroboczek"
+   ],
+   "license_text_file": "qtwebengine-fontconfig-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-fontconfig.html"
+  },
+  {
+   "name": "google-glog's symbolization library",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2006, Google Inc."
+   ],
+   "license_text_file": "qtwebengine-google-glog-s-symbolization-library-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-google-glog-x27-s-symbolization-library.html"
+  },
+  {
+   "name": "harfbuzz",
+   "version": null,
+   "chosen": "MIT-Modern-Variant",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright © 2010-2022  Google, Inc.",
+    "Copyright © 2015-2020  Ebrahim Byagowi",
+    "Copyright © 2019,2020  Facebook, Inc.",
+    "Copyright © 2012,2015  Mozilla Foundation",
+    "Copyright © 2011  Codethink Limited",
+    "Copyright © 2008,2010  Nokia Corporation and/or its subsidiary(-ies)",
+    "Copyright © 2009  Keith Stribley",
+    "Copyright © 2011  Martin Hosken and SIL International",
+    "Copyright © 2007  Chris Wilson",
+    "Copyright © 2005,2006,2020,2021,2022,2023  Behdad Esfahbod",
+    "Copyright © 2004,2007,2008,2009,2010,2013,2021,2022,2023  Red Hat, Inc.",
+    "Copyright © 1998-2005  David Turner and Werner Lemberg",
+    "Copyright © 2016  Igalia S.L.",
+    "Copyright © 2022  Matthias Clasen",
+    "Copyright © 2018,2021  Khaled Hosny",
+    "Copyright © 2018,2019,2020  Adobe, Inc",
+    "Copyright © 2013-2015  Alexei Podtelezhnikov"
+   ],
+   "license_text_file": "qtwebengine-harfbuzz-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-harfbuzz.html"
+  },
+  {
+   "name": "hunspell",
+   "version": null,
+   "chosen": "LGPL-2.1",
+   "obligation": "shared",
+   "shared_texts": [
+    "LGPL-2.1-only"
+   ],
+   "copyright_lines": [
+    "Copyright (C) 2002-2022 Németh László",
+    "Hunspell is based on MySpell which is Copyright (C) 2002 Kevin Hendricks.",
+    "Copyright 2002 Kevin B. Hendricks, Stratford, Ontario, Canada And Contributors.  All rights reserved.",
+    "Portions created by the Initial Developers are Copyright (C) 2002-2005 the Initial Developers. All Rights Reserved.",
+    "Copyright (C) 2002-2017 Németh László",
+    "Copyright (C) 2000 Bjoern Jacke"
+   ],
+   "license_text_file": "qtwebengine-hunspell-myspell-LICENSE.txt",
+   "notice": null,
+   "note": "This is a modified version: Chromium changed the Hunspell code it includes. Of the licenses it offers (MPL 1.1, GPL 2.0, LGPL 2.1), it is used here under the LGPL 2.1.",
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-hunspell.html",
+   "completed_from": [
+    "https://github.com/qt/qtwebengine-chromium/blob/e2b413ea3e2dc3c533335e12297abfda95b26cfa/chromium/third_party/hunspell/license.hunspell",
+    "https://github.com/qt/qtwebengine-chromium/blob/e2b413ea3e2dc3c533335e12297abfda95b26cfa/chromium/third_party/hunspell/license.myspell",
+    "https://github.com/qt/qtwebengine-chromium/blob/e2b413ea3e2dc3c533335e12297abfda95b26cfa/chromium/third_party/hunspell/README.chromium",
+    "https://github.com/qt/qtwebengine-chromium/blob/e2b413ea3e2dc3c533335e12297abfda95b26cfa/chromium/third_party/hunspell/COPYING.LESSER",
+    "https://github.com/qt/qtwebengine-chromium/blob/e2b413ea3e2dc3c533335e12297abfda95b26cfa/chromium/third_party/hunspell/src/hunspell/hunspell.h",
+    "https://github.com/qt/qtwebengine-chromium/blob/e2b413ea3e2dc3c533335e12297abfda95b26cfa/chromium/third_party/hunspell/src/hunspell/utf_info.cxx",
+    "https://github.com/qt/qtwebengine-chromium/blob/e2b413ea3e2dc3c533335e12297abfda95b26cfa/chromium/third_party/hunspell/src/hunspell/phonet.cxx"
+   ]
+  },
+  {
+   "name": "icu",
+   "version": null,
+   "chosen": "MIT, BSD-2-Clause, BSD-3-Clause, HPND-sell-variant, ICU, MIT-0, NAIST-2003, Unicode-3.0",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright © 2016-2025 Unicode, Inc.",
+    "Copyright (c) 1995-2016 International Business Machines Corporation and others",
+    "Copyright (C) 2006-2008, Google Inc.",
+    "Copyright (c) 1999 TaBE Project.",
+    "Copyright (c) 1999 Pai-Hsiang Hsiao.",
+    "Copyright (c) 1999 Computer Systems and Communication Lab, Institute of Information Science, Academia",
+    "Copyright 1996 Chih-Hao Tsai @ Beckman Institute, University of Illinois",
+    "Copyright 2000, 2001, 2002, 2003 Nara Institute of Science and Technology.  All Rights Reserved.",
+    "Copyright (C) 2016 and later: Unicode, Inc. and others.",
+    "Copyright (c) 2015 International Business Machines Corporation",
+    "Copyright (C) 2013 Brian Eugene Wilson, Robert Martin Campbell.",
+    "Copyright (c) 2014 International Business Machines Corporation",
+    "Copyright (c) 2013, LeRoy Benjamin Sharon",
+    "Copyright 2006-2011, the V8 project authors. All rights reserved.",
+    "Copyright (c) 2013-2022 Niels Lohmann",
+    "Copyright © 2004 Scott James Remnant <scott@netsplit.com>.",
+    "Copyright © 2012-2015 Dan Nicholson <dbn.lists@gmail.com>",
+    "Copyright 1991 by the Massachusetts Institute of Technology",
+    "Copyright (c) 1997-date Stuart Langridge"
+   ],
+   "license_text_file": "qtwebengine-icu-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-icu.html"
+  },
+  {
+   "name": "inspector protocol",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2016 The Chromium Authors. All rights reserved."
+   ],
+   "license_text_file": "qtwebengine-inspector-protocol-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-inspector-protocol.html"
+  },
+  {
+   "name": "intl-messageformat",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2019, Oath Inc."
+   ],
+   "license_text_file": "qtwebengine-intl-messageformat-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-intl-messageformat.html"
+  },
+  {
+   "name": "ipcz",
+   "version": null,
+   "chosen": "BSD",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2022 The Chromium Authors"
+   ],
+   "license_text_file": "qtwebengine-ipcz-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-ipcz.html"
+  },
+  {
+   "name": "json5",
+   "version": null,
+   "chosen": "MIT",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2012-2018 Aseem Kishore, and [others]."
+   ],
+   "license_text_file": "qtwebengine-json5-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-json5.html"
+  },
+  {
+   "name": "jsoncpp",
+   "version": null,
+   "chosen": "JsonCPP",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2007-2010 Baptiste Lepilleur"
+   ],
+   "license_text_file": "qtwebengine-jsoncpp-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-jsoncpp.html"
+  },
+  {
+   "name": "legacy-javascript",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-legacy-javascript.html"
+  },
+  {
+   "name": "libaddressinput",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-libaddressinput.html"
+  },
+  {
+   "name": "libavif - Library for encoding and decoding .avif files",
+   "version": null,
+   "chosen": "BSD-2-Clause, MIT",
+   "obligation": "text",
+   "shared_texts": [
+    "Apache-2.0"
+   ],
+   "copyright_lines": [
+    "Copyright 2019 Joe Drago. All rights reserved.",
+    "Copyright © 2018-2019, VideoLAN and dav1d authors",
+    "This software is copyright (C) 1991-2013, Thomas G. Lane, Guido Vollbeding.",
+    "Copyright 2020 Emmanuel Gil Peyrot. All rights reserved.",
+    "Copyright 2011 The LibYuv Project Authors. All rights reserved."
+   ],
+   "license_text_file": "qtwebengine-libavif-library-for-encoding-and-decodin-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-libavif---library-for-encoding-and-decoding-avif-files.html"
+  },
+  {
+   "name": "libgav1",
+   "version": null,
+   "chosen": "Apache-2.0",
+   "obligation": "shared-apache",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-libgav1.html"
+  },
+  {
+   "name": "libsrtp",
+   "version": null,
+   "chosen": "3-clause BSD",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2001-2017 Cisco Systems, Inc."
+   ],
+   "license_text_file": "qtwebengine-libsrtp-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-libsrtp.html"
+  },
+  {
+   "name": "libvpx",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2010, The WebM Project authors. All rights reserved."
+   ],
+   "license_text_file": "qtwebengine-libvpx-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-libvpx.html"
+  },
+  {
+   "name": "libxml",
+   "version": null,
+   "chosen": "MIT",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (C) 1998-2012 Daniel Veillard.  All Rights Reserved.",
+    "Copyright (C) The Libxml2 Contributors."
+   ],
+   "license_text_file": "qtwebengine-libxml-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-libxml.html"
+  },
+  {
+   "name": "libxslt",
+   "version": null,
+   "chosen": "X11",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (C) 2001-2002 Daniel Veillard.  All Rights Reserved.",
+    "Copyright (C) 2001-2002 Thomas Broyer, Charlie Bozeman and Daniel Veillard."
+   ],
+   "license_text_file": "qtwebengine-libxslt-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-libxslt.html"
+  },
+  {
+   "name": "libyuv",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2011 The LibYuv Project Authors. All rights reserved."
+   ],
+   "license_text_file": "qtwebengine-libyuv-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-libyuv.html"
+  },
+  {
+   "name": "minigbm",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2014 The Chromium OS Authors. All rights reserved."
+   ],
+   "license_text_file": "qtwebengine-minigbm-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-minigbm.html"
+  },
+  {
+   "name": "mitt",
+   "version": null,
+   "chosen": "MIT",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2021 Jason Miller"
+   ],
+   "license_text_file": "qtwebengine-mitt-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-mitt.html"
+  },
+  {
+   "name": "modp base64 decoder",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2005, 2006  Nick Galbreath -- nickg [at] modp [dot] com"
+   ],
+   "license_text_file": "qtwebengine-modp-base64-decoder-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-modp-base64-decoder.html"
+  },
+  {
+   "name": "opus",
+   "version": null,
+   "chosen": "Opus-Patent-BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2001-2023 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry, CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo, Mozilla, Amazon"
+   ],
+   "license_text_file": "qtwebengine-opus-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-opus.html"
+  },
+  {
+   "name": "rapidhash",
+   "version": null,
+   "chosen": "BSD-2-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (C) 2024 Nicolas De Carli"
+   ],
+   "license_text_file": "qtwebengine-rapidhash-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-rapidhash.html"
+  },
+  {
+   "name": "re2 - an efficient, principled regular expression library",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2009 The RE2 Authors. All rights reserved."
+   ],
+   "license_text_file": "qtwebengine-re2-an-efficient-principled-regular-expr-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-re2---an-efficient-principled-regular-expression-library.html"
+  },
+  {
+   "name": "simdutf unicode transcoder",
+   "version": null,
+   "chosen": "MIT",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2021 The simdutf authors"
+   ],
+   "license_text_file": "qtwebengine-simdutf-unicode-transcoder-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-simdutf-unicode-transcoder.html"
+  },
+  {
+   "name": "source-map-scopes-codec",
+   "version": null,
+   "chosen": "BSD-3-Clause",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright 2025 The Chromium Authors"
+   ],
+   "license_text_file": "qtwebengine-source-map-scopes-codec-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-source-map-scopes-codec.html"
+  },
+  {
+   "name": "spl sqrt floor",
+   "version": null,
+   "chosen": "Public domain",
+   "obligation": "public-domain",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-spl-sqrt-floor.html"
+  },
+  {
+   "name": "sqlite",
+   "version": null,
+   "chosen": "Public domain",
+   "obligation": "public-domain",
+   "shared_texts": [],
+   "copyright_lines": [],
+   "license_text_file": null,
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-sqlite.html"
+  },
+  {
+   "name": "third-party-web",
+   "version": null,
+   "chosen": "MIT",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2019 Patrick Hulce"
+   ],
+   "license_text_file": "qtwebengine-third-party-web-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-third-party-web.html"
+  },
+  {
+   "name": "woff2",
+   "version": null,
+   "chosen": "MIT",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2013-2017 by the WOFF2 Authors."
+   ],
+   "license_text_file": "qtwebengine-woff2-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-woff2.html"
+  },
+  {
+   "name": "xdg-user-dirs",
+   "version": null,
+   "chosen": "MIT",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2007 Red Hat, inc"
+   ],
+   "license_text_file": "qtwebengine-xdg-user-dirs-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-xdg-user-dirs.html"
+  },
+  {
+   "name": "zlib",
+   "version": null,
+   "chosen": "Zlib",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (C) 1995-2022 Jean-loup Gailly and Mark Adler"
+   ],
+   "license_text_file": "qtwebengine-zlib-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-zlib.html"
+  },
+  {
+   "name": "zod",
+   "version": null,
+   "chosen": "MIT",
+   "obligation": "text",
+   "shared_texts": [],
+   "copyright_lines": [
+    "Copyright (c) 2025 Colin McDonnell"
+   ],
+   "license_text_file": "qtwebengine-zod-LICENSE.txt",
+   "notice": null,
+   "note": null,
+   "source_url": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-zod.html"
+  }
+ ],
+ "texts": {
+  "qtwebengine-acorn-a-tiny-fast-javascript-parser-writ-LICENSE.txt": {
+   "sha256": "76a876cf886ff9be2a8b5e2e86514fed06223c8c9f0c1e9ee9606e93841e00b7",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-acorn-a-tiny-fast-javascript-parser-written-in-javascript.html"
+  },
+  "qtwebengine-alliance-for-open-media-video-codec-LICENSE.txt": {
+   "sha256": "8b76479d7b8a785c7764c3a38435e4333a6691d24ea73311e92230246ee729c1",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-alliance-for-open-media-video-codec.html"
+  },
+  "qtwebengine-almost-native-graphics-layer-engine-LICENSE.txt": {
+   "sha256": "bf4da21bd20bcfb5b60b7ecc67fa864a79be049e21d6178076887f178dd6c71a",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-almost-native-graphics-layer-engine.html"
+  },
+  "qtwebengine-anti-grain-geometry-LICENSE.txt": {
+   "sha256": "78c35c0dcb28df138182fcdad3b8e710ba6a307b006803932e79ee61c49e6fe9",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-anti-grain-geometry.html"
+  },
+  "qtwebengine-boringssl-LICENSE.txt": {
+   "sha256": "58601b70e83fdf6d1d9715f69a01729838a9260befadc58e9feb34f6402881be",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-boringssl.html"
+  },
+  "qtwebengine-brotli-LICENSE.txt": {
+   "sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-brotli.html"
+  },
+  "qtwebengine-chromium-license-LICENSE.txt": {
+   "sha256": "368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-chromium-global.html"
+  },
+  "qtwebengine-cityhash-LICENSE.txt": {
+   "sha256": "3ed00dd93c75655599456c83cba2f69c6824fd53f24fc24206ba27b65057709d",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-cityhash.html"
+  },
+  "qtwebengine-codemirror-5-LICENSE.txt": {
+   "sha256": "a3f2fe2ac6b471aa80c737c5d283dd049bdc903a73835ee6d4d2cac02fdd53bf",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-codemirror-5.html"
+  },
+  "qtwebengine-codemirror-6-LICENSE.txt": {
+   "sha256": "aa8f65819a471c1a25fb3c0816c5a75e45f009b7899d292ee3cc70d9dbdd8f7e",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-codemirror-6.html"
+  },
+  "qtwebengine-cpuinfo-LICENSE.txt": {
+   "sha256": "8e7e60636c3aa0cb03571a1a841ce5697f9551ff92b3c426c2561613d15ade70",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-cpuinfo.html"
+  },
+  "qtwebengine-crc32c-LICENSE.txt": {
+   "sha256": "a1f30b77c01e0995fa32a00119e00749e8731ee8a3c4c3549bce74083c72b0b6",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-crc32c.html"
+  },
+  "qtwebengine-d3-LICENSE.txt": {
+   "sha256": "3e6849627f74ff73c257a3ae1efb574015d94fc1035c05ec3c15805165efcbc4",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-d3.html"
+  },
+  "qtwebengine-dav1d-is-an-av1-decoder-LICENSE.txt": {
+   "sha256": "2da4494d2a8b5c742afbb905b10621e40129284c977ac138e3081ed0d9d83aed",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-dav1d-is-an-av1-decoder-.html"
+  },
+  "qtwebengine-dawn-LICENSE.txt": {
+   "sha256": "e2908f7576fb12be5bdb8480cddb0be62badb498cadb821d043aeaf01b0b0899",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-dawn.html"
+  },
+  "qtwebengine-devtools-frontend-LICENSE.txt": {
+   "sha256": "7a209dd1b94cabdb5ea9c6f9164b9546ffa5daaa671e7767d49510db055f5c51",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-devtools-frontend.html"
+  },
+  "qtwebengine-dragonbox-LICENSE.txt": {
+   "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-dragonbox.html"
+  },
+  "qtwebengine-expat-xml-parser-LICENSE.txt": {
+   "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-expat-xml-parser.html"
+  },
+  "qtwebengine-fast-float-LICENSE.txt": {
+   "sha256": "e562f3f974ced7e69dd1db77b820b36bcf8f30377f1aa105723fba449c53c4e6",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-fast-float.html"
+  },
+  "qtwebengine-ffmpeg-LICENSE.txt": {
+   "sha256": "8e8f2aa49c82545d15a7058641d663980575e75139542b6bd11fbb51e6227b7e",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-ffmpeg.html"
+  },
+  "qtwebengine-fft-LICENSE.txt": {
+   "sha256": "8e826d557728cadc7ad35696fd1d7feafacb07cb863a90a1692844b575687c07",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-fft.html"
+  },
+  "qtwebengine-flac-LICENSE.txt": {
+   "sha256": "6e58d3036f05e2a0d58af854c12a505ddbe75011d71a598a2170987f3b15408d",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-flac.html"
+  },
+  "qtwebengine-fontconfig-LICENSE.txt": {
+   "sha256": "176d4376f82249a4576f800a1053fb78d3c827b5c51525d95112766e265f5df8",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-fontconfig.html"
+  },
+  "qtwebengine-fp16-LICENSE.txt": {
+   "sha256": "17e4f539024be2749ee729d1e2f01d24cef12ece8c9bf18e91a4349be29c80bf",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-fp16.html"
+  },
+  "qtwebengine-general-purpose-fft-fast-fourier-cosine-LICENSE.txt": {
+   "sha256": "bebea273e503d52aeb676c6150a7c8902e1a20097bf016d681f2ad5838916d58",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-general-purpose-fft-fast-fourier-cosine-sine-transform-package.html"
+  },
+  "qtwebengine-google-double-conversion-LICENSE.txt": {
+   "sha256": "4af93c12062c58058378de2397dc1c92bbff9ddfb1d583a01c84127557ce97ca",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-google-double-conversion.html"
+  },
+  "qtwebengine-google-glog-s-symbolization-library-LICENSE.txt": {
+   "sha256": "538edc6f52c563cf06eca1bac8dd785ff60ef5a371a950265700d5d40386db6e",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-google-glog-x27-s-symbolization-library.html"
+  },
+  "qtwebengine-harfbuzz-LICENSE.txt": {
+   "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-harfbuzz.html"
+  },
+  "qtwebengine-headers-for-the-windows-10-webauthn-api-LICENSE.txt": {
+   "sha256": "c544adf8f0d43453d9fdf6c11da19605d12d89806a7870653169b8cc97f5bb53",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-headers-for-the-windows-10-webauthn-api-webauthn-dll.html"
+  },
+  "qtwebengine-hunspell-myspell-LICENSE.txt": {
+   "sha256": "dcda061adeed22b26f276c01ec374f930789ae0d684e5aa8f8be309dd680ff20",
+   "source": "https://github.com/qt/qtwebengine-chromium/blob/e2b413ea3e2dc3c533335e12297abfda95b26cfa/chromium/third_party/hunspell/license.myspell"
+  },
+  "qtwebengine-icu-LICENSE.txt": {
+   "sha256": "418d69a8ad52c5b7cc647700893910300272ff9a7df27b201d98ee666fbfb33f",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-icu.html"
+  },
+  "qtwebengine-in-line-a-law-and-u-law-conversion-routi-LICENSE.txt": {
+   "sha256": "2036c1f4f53a2efcf4751d2952630cdd72301752d3d4c1a7774db42f50f01a5b",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-in-line-a-law-and-u-law-conversion-routines.html"
+  },
+  "qtwebengine-inspector-protocol-LICENSE.txt": {
+   "sha256": "b9be92f13356083392d97da13cab8ae543c7911f44eff5289b693da8b17b9e08",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-inspector-protocol.html"
+  },
+  "qtwebengine-intl-messageformat-LICENSE.txt": {
+   "sha256": "0212e9ffd60f4c2e05426ac172b91266256b9ff4c0f0156e85b761a1d6f5e17f",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-intl-messageformat.html"
+  },
+  "qtwebengine-ipcz-LICENSE.txt": {
+   "sha256": "8938c6deca58d85570c8887b6abf2c415e444299b7ec8752fcdb4e40935d8794",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-ipcz.html"
+  },
+  "qtwebengine-json5-LICENSE.txt": {
+   "sha256": "53e59feb13058722d977c699eb0407c7bce2f93c949b681bbd2ff31698535927",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-json5.html"
+  },
+  "qtwebengine-jsoncpp-LICENSE.txt": {
+   "sha256": "c459cd7ea2bbbc0e9a765f2176e13f6e2eb4031127d42d999545695659473d05",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-jsoncpp.html"
+  },
+  "qtwebengine-leveldb-a-fast-persistent-key-value-stor-LICENSE.txt": {
+   "sha256": "ccc19f1da0798ed666609b65a5b44dd8b3abe6fc08b9c0592eb76e82e174db19",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-leveldb-a-fast-persistent-key-value-store.html"
+  },
+  "qtwebengine-libavif-library-for-encoding-and-decodin-LICENSE.txt": {
+   "sha256": "cfe7d6765bd3d86e70707d50f638e9701d6833b09f59c675f46af7c63ca8339d",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-libavif---library-for-encoding-and-decoding-avif-files.html"
+  },
+  "qtwebengine-libsrtp-LICENSE.txt": {
+   "sha256": "1bf1f529f3a4faf3f4fa9862d73114cdb7da4c332f56835100934ceb34944f51",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-libsrtp.html"
+  },
+  "qtwebengine-libtess2-LICENSE.txt": {
+   "sha256": "a098305be22eed9e5cbe4de058160700f943214b9b844c6d1dbc8fd5bcbc4231",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-libtess2.html"
+  },
+  "qtwebengine-libvpx-LICENSE.txt": {
+   "sha256": "aa56ba9024f01edde9bfa5f5364644e6dd305874c3da8b73b92eb8af05539861",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-libvpx.html"
+  },
+  "qtwebengine-libxml-LICENSE.txt": {
+   "sha256": "5d4873884a890122a4b9b20ad56ac6f7da1d796a5bfcf04a427970ac96217626",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-libxml.html"
+  },
+  "qtwebengine-libxslt-LICENSE.txt": {
+   "sha256": "7e48e290b6bfccc2ec1b297023a1d77f2fd87417f71fbb9f50aabef40a851819",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-libxslt.html"
+  },
+  "qtwebengine-libyuv-LICENSE.txt": {
+   "sha256": "2b2cc1180c7e6988328ad2033b04b80117419db9c4c584918bbb3cfec7e9364f",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-libyuv.html"
+  },
+  "qtwebengine-lit-LICENSE.txt": {
+   "sha256": "2b66f9390afde29edfe4314daff93f01fb182e1178053e228120178987e5db75",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-lit.html"
+  },
+  "qtwebengine-marked-LICENSE.txt": {
+   "sha256": "91968bf678e8c3d94ebf8596e98ca9cb5fca1c6555b53f721a940cb50f1b3d66",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-marked.html"
+  },
+  "qtwebengine-metrics-protos-LICENSE.txt": {
+   "sha256": "9f9a3a4b074f0fcf4879a5b48eb268a17a65a54dc7f943ba40c755378cbe200d",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-metrics-protos.html"
+  },
+  "qtwebengine-minigbm-LICENSE.txt": {
+   "sha256": "83bb6bd9ccd2cf5230cb1807ed16258289768dc4d9cb80069a814e04415a1275",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-minigbm.html"
+  },
+  "qtwebengine-mitt-LICENSE.txt": {
+   "sha256": "1cab22f196264195a4caec8ca5630170fdde76ee8f43346e47021d087332d3b0",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-mitt.html"
+  },
+  "qtwebengine-modp-base64-decoder-LICENSE.txt": {
+   "sha256": "f92d9c8a853bf6973268386a11df37040cd54beed5a9c7bfc16e2d47b84d2a1a",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-modp-base64-decoder.html"
+  },
+  "qtwebengine-one-euro-filter-LICENSE.txt": {
+   "sha256": "aa443ffce5e28bb0fe9f4bb4604f9a925d305d0a06b4f06906efb9f14f42e1ec",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-one-euro-filter.html"
+  },
+  "qtwebengine-opus-LICENSE.txt": {
+   "sha256": "01e1167d54a096d123cf6dfbbeb19587278845c6481d2d66d545669846079551",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-opus.html"
+  },
+  "qtwebengine-ots-opentype-sanitizer-LICENSE.txt": {
+   "sha256": "0d74de3c3cd3196a9ed1bc612cfd5f81d7509d66c4be34a50f99d61bd1ad00d4",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-ots-opentype-sanitizer.html"
+  },
+  "qtwebengine-paul-hsieh-s-superfasthash-LICENSE.txt": {
+   "sha256": "90b2201c340cee36b40a443f949d9eb416f0a0d204c32d350aff87fedeb67ae8",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-paul-hsieh-x27-s-superfasthash.html"
+  },
+  "qtwebengine-pdfium-LICENSE.txt": {
+   "sha256": "35bc041ca68d819d6a3781b17af7500766d7f7773d872f8566b8280b99e05654",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-pdfium.html"
+  },
+  "qtwebengine-perfetto-LICENSE.txt": {
+   "sha256": "38cfa34f9462cac26c054ca7872d5c680e3e7a39a53bd9bebec599ddf8f8282f",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-perfetto.html"
+  },
+  "qtwebengine-pffft-a-pretty-fast-fft-LICENSE.txt": {
+   "sha256": "a46200592eb193853527250da098e6bb0c75424e7a2c7db8da526c4f301c3d88",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-pffft-a-pretty-fast-fft.html"
+  },
+  "qtwebengine-polymer-LICENSE.txt": {
+   "sha256": "24699c6858472311aa9acc6c2b7112ff9de6e7792569158ba9e439deb0529ef6",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-polymer.html"
+  },
+  "qtwebengine-protocol-buffers-LICENSE.txt": {
+   "sha256": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-protocol-buffers.html"
+  },
+  "qtwebengine-protocol-buffers-javascript-LICENSE.txt": {
+   "sha256": "103441a2584cb720426c60320bcba53807024aab3080b00e0da841c305757a34",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-protocol-buffers-javascript.html"
+  },
+  "qtwebengine-quiche-LICENSE.txt": {
+   "sha256": "845022e0c1db1abb41a6ba4cd3c4b674ec290f3359d9d3c78ae558d4c0ed9308",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-quiche.html"
+  },
+  "qtwebengine-rapidhash-LICENSE.txt": {
+   "sha256": "1d8d6d5610af1a8594dd978445bbf98ebc29933c4827f8279b3bebbbb137673e",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-rapidhash.html"
+  },
+  "qtwebengine-re2-an-efficient-principled-regular-expr-LICENSE.txt": {
+   "sha256": "6040cda75d90b1738292a631d89934c411ef7ffd543c4d6a1b7edfc8edf29449",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-re2---an-efficient-principled-regular-expression-library.html"
+  },
+  "qtwebengine-recurrent-neural-network-for-audio-noise-LICENSE.txt": {
+   "sha256": "e2f59ff41d9d03adc3dcf3deff170f8c8cf4a6eb4a9b174762a7656d23200ffa",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-recurrent-neural-network-for-audio-noise-reduction.html"
+  },
+  "qtwebengine-simdutf-unicode-transcoder-LICENSE.txt": {
+   "sha256": "fc8dbc04e03ad4efc08a647ffe7f995b811a95bc04c0e85a56d5277c6593fa5f",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-simdutf-unicode-transcoder.html"
+  },
+  "qtwebengine-sizzle-LICENSE.txt": {
+   "sha256": "7a1cdaeb0f54a963261d6856842249ef7fd52d49162c2996f9cef20eb7f40cfa",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-sizzle.html"
+  },
+  "qtwebengine-snappy-a-fast-compressor-decompressor-LICENSE.txt": {
+   "sha256": "55172044f7e241207117448a4d9d6ba1d0925c8ad66b5d4c08c70adfa9cc3de6",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-snappy-a-fast-compressor-decompressor.html"
+  },
+  "qtwebengine-source-map-scopes-codec-LICENSE.txt": {
+   "sha256": "4acda564d8b3c996004075eec486bad483a647a35c24eeab382d584da2c98d66",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-source-map-scopes-codec.html"
+  },
+  "qtwebengine-the-itu-g-722-codec-encode-and-decode-pa-LICENSE.txt": {
+   "sha256": "4180013af850bfaa6b4eebeedb1828aaab4b77251e0a5b04041ba371ea200275",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-the-itu-g-722-codec-encode-and-decode-part.html"
+  },
+  "qtwebengine-third-party-web-LICENSE.txt": {
+   "sha256": "e1f2a92813d0a7160c8bb0e27da66ec2f6599f2832ae5b4d9f95c108e60af5e6",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-third-party-web.html"
+  },
+  "qtwebengine-url-pattern-library-LICENSE.txt": {
+   "sha256": "6d7cc46ab05b4712dd73ea17df4bb808cd104836706dbe10bd007a556ce66130",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-url-pattern-library.html"
+  },
+  "qtwebengine-v8-fork-of-fdlibm-LICENSE.txt": {
+   "sha256": "e7115e18444dae09d17f361ddc365fb1d342640fe500796209c63f7c80dfae10",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-v8-fork-of-fdlibm.html"
+  },
+  "qtwebengine-volk-meta-loader-for-vulkan-api-LICENSE.txt": {
+   "sha256": "336f505f8d5aa73ea40b4d798dde86953e9c1f6525757f1d7f18120fea09bb1d",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-volk-meta-loader-for-vulkan-api.html"
+  },
+  "qtwebengine-vscode-web-custom-data-LICENSE.txt": {
+   "sha256": "646f8936b8ddcd14e13e578ff6857e368780b0d1a4f6066bee89211923a373e2",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-vscode-web-custom-data.html"
+  },
+  "qtwebengine-vulkanmemoryallocator-LICENSE.txt": {
+   "sha256": "cdb520614db3ec62e667ece01e64e6afa21948fa51e85e748b1494597a7be907",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-vulkanmemoryallocator.html"
+  },
+  "qtwebengine-webkit-LICENSE.txt": {
+   "sha256": "79b2a1dedeca03db4aff647b00b52d094047137639f37ae6d1910d123d2fed24",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-webkit.html"
+  },
+  "qtwebengine-webm-container-parser-and-writer-LICENSE.txt": {
+   "sha256": "e293d1dddc9785200b1f58a4f5293543cf8566d9e0b8a3c02fad955035b19f42",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-webm-container-parser-and-writer.html"
+  },
+  "qtwebengine-webrtc-LICENSE.txt": {
+   "sha256": "ab00a482b6a3902e40211b43c5d0441962ea99b6cc7c25c0f243fa270b78d482",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-webrtc.html"
+  },
+  "qtwebengine-wicked-good-xpath-LICENSE.txt": {
+   "sha256": "580b8af1dced4e95e1d8ffbc8182d4cb4e67724f9450df2503a692b79773d00b",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-wicked-good-xpath.html"
+  },
+  "qtwebengine-woff2-LICENSE.txt": {
+   "sha256": "d42a3e363d99da22b860ab760faa37dfa9781d74c9f3ed634d05109081616513",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-woff2.html"
+  },
+  "qtwebengine-xdg-user-dirs-LICENSE.txt": {
+   "sha256": "a46ffc5fee111a555725ad39b5d3985d639920b5aa2c0231ca5a2c6ccbd0ab29",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-xdg-user-dirs.html"
+  },
+  "qtwebengine-zlib-LICENSE.txt": {
+   "sha256": "e1cfcc55c325b3f78cf55df9664abaa066e2271dffe8213347d9fccdfbac8f2c",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-zlib.html"
+  },
+  "qtwebengine-zod-LICENSE.txt": {
+   "sha256": "7cedc8e6699eb73c8987a9e579f6ecd85fd95336a5f72f7bacb0e732d033f8e2",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-zod.html"
+  },
+  "qtwebengine-zstandard-LICENSE.txt": {
+   "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8",
+   "source": "https://doc-snapshots.qt.io/qtwebengine/qtwebengine-3rdparty-zstandard.html"
+  },
+  "spdx-LGPL-2.0-only.txt": {
+   "sha256": "86dc99d7e5060915ab1dfc1378b7dd351c62088bfa74067e8aa1868c6fdba7d8",
+   "source": "spdx/license-list-data tag v3.29.0: https://raw.githubusercontent.com/spdx/license-list-data/v3.29.0/text/LGPL-2.0-only.txt"
+  },
+  "spdx-LGPL-2.1-only.txt": {
+   "sha256": "5749785c8bdefafcb5d798270ed0a967036fe2ca63dcedade1627565dfef81d2",
+   "source": "spdx/license-list-data tag v3.29.0: https://raw.githubusercontent.com/spdx/license-list-data/v3.29.0/text/LGPL-2.1-only.txt"
+  }
+ }
+}

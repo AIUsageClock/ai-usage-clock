@@ -38,7 +38,9 @@ the same bytes.
 How much of each license text is printed follows the user's rule of the minimum
 the licenses ask for (see "how much of each license text is printed" below):
 the Apache License 2.0 once, in a "Shared license texts" section after the
-components; identical MIT/BSD wordings once, each component keeping its own
+components (the LGPL 2.0 and 2.1 that components of Qt WebEngine refer to are
+printed once in the same section); identical MIT/BSD wordings once, each
+component keeping its own
 copyright line; of some packages only the license files of the packed parts;
 no GPL text a file only reproduces and no history of Python. A "Source code of
 copyleft components" section says where the source of the GPL, LGPL and MPL
@@ -73,6 +75,12 @@ The Rust crates linked into the cryptography, pydantic_core and rpds-py wheels
 are read from the SBOM in each installed wheel and matched with the researched
 data in docs/legal/third-party/rust-crates.json; a crate missing there fails
 the build (see collect_rust_crates).
+
+The third-party components inside Qt WebEngine are listed with their
+copyright lines and license texts from the researched data in
+docs/legal/third-party/qtwebengine-components.json; data for another Qt
+WebEngine version than the installed one fails the build (see
+load_qtwebengine_data).
 """
 
 from __future__ import annotations
@@ -574,8 +582,9 @@ NOTES = {
     "pyqt6-webengine-qt6": (
         "This wheel carries Qt WebEngine, which contains the Chromium engine and\n"
         "the third-party code Chromium builds on. It ships only the LGPL v3 text\n"
-        "below, not the notices of that code. The Qt WebEngine licensing page\n"
-        "describes the licenses involved and lists the third-party licenses:\n"
+        "below, not the notices of that code. Those are reproduced further down,\n"
+        "under \"Third-party components of Qt WebEngine\". The Qt WebEngine\n"
+        "licensing page also describes the licenses involved:\n"
         f"{_QT_WEBENGINE_LICENSING}"
     ),
     "pyinstaller": (
@@ -2593,17 +2602,393 @@ def _append_deduplicated(
     lines.append(text)
 
 
+# --- components inside Qt WebEngine ----------------------------------------
+# The PyQt6-WebEngine-Qt6 wheel carries Qt WebEngine with Chromium and the
+# third-party code both build on, and ships none of their notices. Which
+# components there are, under which license each is used, the copyright lines
+# and the license texts are researched once for one Qt WebEngine version and
+# kept in docs/legal/third-party/qtwebengine-components.json, with the texts
+# next to it. Every wording a component's license has is kept as it is (only an
+# identical one is printed once, see _append_deduplicated); long standard texts
+# are printed once in the shared section. Another Qt WebEngine version stops
+# the build: its component list needs the same research.
+QTWEBENGINE_FILE = f"{THIRD_PARTY_LICENSE_DIR}/qtwebengine-components.json"
+QTWEBENGINE_DISTRIBUTION = "PyQt6-WebEngine-Qt6"
+QTWEBENGINE_TITLE = "Third-party components of Qt WebEngine"
+QTWEBENGINE_NOTE = (
+    "Qt WebEngine ({distribution} {version}), which this program uses for its web\n"
+    "views, contains the third-party components listed here. Names, license names\n"
+    "and license texts are taken from the Qt WebEngine licensing page,\n"
+    "{source}\n"
+    "and what that page leaves out was completed from the source code: from the\n"
+    "Chromium that Qt WebEngine is built from (qt/qtwebengine-chromium, commit\n"
+    "{commit}) and, for the NOTICE of\n"
+    "Selenium Atoms, from SeleniumHQ/selenium. The list is the one of Qt WebEngine\n"
+    "as a whole: not every component is necessarily part of the build of every\n"
+    "platform."
+)
+_QTWEBENGINE_OBLIGATIONS = ("text", "shared", "shared-apache", "public-domain")
+_APACHE_ID = "Apache-2.0"
+# A line that stands for a standard license text of the shared section, as it
+# is found in the license texts of components.
+_SHARED_TEXT_POINTER = re.compile(
+    r'\[([A-Za-z0-9.+-]+): see "' + re.escape(SHARED_TEXTS_TITLE) + r'"\.\]'
+)
+# The line render_qtwebengine() writes for a component that has no text of its own.
+_SHARED_TEXT_LINE = re.compile(
+    r'^License text: (.+), printed under "' + re.escape(SHARED_TEXTS_TITLE) + r'"\.$',
+    re.MULTILINE,
+)
+# The fields that a component of an obligation must not fill, because the
+# section does not print them for it (the text of a "text" component carries
+# its own pointers to shared texts, see load_qtwebengine_data()).
+_QTWEBENGINE_UNPRINTED = {
+    "text": (),
+    "shared": (),
+    "shared-apache": ("shared_texts", "license_text_file", "note"),
+    "public-domain": (
+        "shared_texts",
+        "copyright_lines",
+        "license_text_file",
+        "notice",
+        "note",
+    ),
+}
+# The heading of these two says the license, so "chosen" must agree with it.
+_QTWEBENGINE_CHOSEN = {"shared-apache": _APACHE_ID, "public-domain": "Public domain"}
+
+
+class QtWebEngineDataError(Exception):
+    """The researched Qt WebEngine component data cannot be used for this build."""
+
+
+@dataclass(frozen=True)
+class QtWebEngineComponent:
+    """A third-party component inside Qt WebEngine."""
+
+    name: str
+    version: str | None
+    chosen: str  # the license it is used under
+    # "text": its own license text; "shared": a standard text of the shared
+    # section (and maybe a text of its own); "shared-apache"; "public-domain".
+    obligation: str
+    shared_texts: tuple[str, ...] = ()  # SPDX ids of the shared section it refers to
+    copyright_lines: tuple[str, ...] = ()
+    text: str | None = None
+    notice: str | None = None  # NOTICE file that has to travel with the component
+    note: str | None = None
+
+    @property
+    def title(self) -> str:
+        return f"{self.name} {self.version}" if self.version else self.name
+
+    @property
+    def needs_apache(self) -> bool:
+        return self.obligation == "shared-apache" or _APACHE_ID in self.shared_texts
+
+
+@dataclass(frozen=True)
+class QtWebEngineData:
+    """The data file, with its texts read."""
+
+    version: str
+    source: str
+    chromium_commit: str
+    components: tuple[QtWebEngineComponent, ...]
+    standard_texts: dict[str, str]  # SPDX id -> text, without the Apache License
+
+    @property
+    def referenced_texts(self) -> list[str]:
+        """The SPDX ids (the Apache License apart) that some component refers to."""
+        return sorted(
+            {i for c in self.components for i in c.shared_texts if i != _APACHE_ID}
+        )
+
+
+def _is_text(value: object) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _is_text_list(value: object) -> bool:
+    return isinstance(value, list) and all(_is_text(item) for item in value)
+
+
+# The fields of a component: (name, is required, test, what it has to be).
+_QTWEBENGINE_FIELDS = (
+    ("name", True, _is_text, "a non-empty string"),
+    ("chosen", True, _is_text, "a non-empty string"),
+    ("obligation", True, _is_text, "a non-empty string"),
+    ("version", False, _is_text, "a non-empty string or null"),
+    ("shared_texts", False, _is_text_list, "a list of strings"),
+    ("copyright_lines", False, _is_text_list, "a list of strings"),
+    ("license_text_file", False, _is_text, "a file name or null"),
+    ("notice", False, _is_text, "a non-empty string or null"),
+    ("note", False, _is_text, "a non-empty string or null"),
+)
+
+
+def _check_qtwebengine_structure(document: dict, entries: object, pinned_texts: object) -> None:
+    """Raise QtWebEngineDataError when a part of the data file has the wrong type."""
+
+    def fail(problem: str) -> None:
+        raise QtWebEngineDataError(f"{QTWEBENGINE_FILE}: {problem}")
+
+    for key in ("qtwebengine_version", "source", "qtwebengine_chromium_commit"):
+        if not _is_text(document[key]):
+            fail(f"'{key}' must be a non-empty string")
+    if not isinstance(pinned_texts, dict):
+        fail("'texts' must be an object")
+    for file_name, pinned in pinned_texts.items():
+        if not isinstance(pinned, dict):
+            fail(f"the 'texts' entry {file_name} must be an object")
+        if not _is_text(pinned.get("sha256")):
+            fail(f"the 'texts' entry {file_name} needs 'sha256', a non-empty string")
+    if not isinstance(entries, list) or not entries:
+        fail("'components' must be a non-empty list")
+    for number, entry in enumerate(entries):
+        if not isinstance(entry, dict):
+            fail(f"component number {number} of 'components' must be an object")
+        name = entry.get("name")
+        label = name if _is_text(name) else f"component number {number}"
+        for field_name, required, test, wanted in _QTWEBENGINE_FIELDS:
+            value = entry.get(field_name)
+            if (value is None and required) or (value is not None and not test(value)):
+                fail(f"'{field_name}' of {label} must be {wanted}")
+
+
+def _qtwebengine_obligation_problem(entry: dict) -> str | None:
+    """What does not fit the obligation of a component of the data file, or None."""
+    obligation = entry["obligation"]
+    if obligation not in _QTWEBENGINE_OBLIGATIONS:
+        return f"unknown obligation {obligation!r}"
+    if obligation == "text" and entry.get("license_text_file") is None:
+        return "obligation 'text' needs 'license_text_file'"
+    if obligation == "shared" and not entry.get("shared_texts"):
+        return "obligation 'shared' needs 'shared_texts'"
+    for field_name in _QTWEBENGINE_UNPRINTED[obligation]:
+        if entry.get(field_name) not in (None, []):
+            return (
+                f"obligation {obligation!r} does not print {field_name!r}, so it must be empty"
+            )
+    chosen = _QTWEBENGINE_CHOSEN.get(obligation)
+    if chosen is not None and entry["chosen"] != chosen:
+        return f"obligation {obligation!r} needs 'chosen' to be {chosen!r}"
+    return None
+
+
+def load_qtwebengine_data(
+    root: Path | None = None, installed_version: str | None = None
+) -> QtWebEngineData:
+    """The researched components of Qt WebEngine, for the installed version of it.
+
+    *installed_version* defaults to the version of the installed
+    PyQt6-WebEngine-Qt6 distribution. Data for another version, a text whose
+    sha256 differs from the one in the file's ``texts`` table, a missing text,
+    a bad obligation or a file that is not valid JSON raises
+    QtWebEngineDataError.
+    """
+    base = REPO_ROOT if root is None else root
+    path = base / QTWEBENGINE_FILE
+    try:
+        document = json.loads(path.read_bytes().decode("utf-8"))
+        version = document["qtwebengine_version"]
+        source = document["source"]
+        commit = document["qtwebengine_chromium_commit"]
+        entries = document["components"]
+        pinned_texts = document["texts"]
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise QtWebEngineDataError(
+            f"cannot read the Qt WebEngine component data {path}: {exc}"
+        ) from exc
+    _check_qtwebengine_structure(document, entries, pinned_texts)
+    if installed_version is None:
+        installed_version = metadata.version(QTWEBENGINE_DISTRIBUTION)
+    if installed_version != version:
+        raise QtWebEngineDataError(
+            f"{QTWEBENGINE_FILE} describes Qt WebEngine {version}, but "
+            f"{QTWEBENGINE_DISTRIBUTION} {installed_version} is installed. Research the "
+            "component list of the new version again (components, licenses, copyright "
+            "lines, license texts, NOTICE files) and update the data file and its texts. "
+            "The \"purpose\" entry of that file says how."
+        )
+    loaded: dict[str, str] = {}
+    for file_name, pinned in pinned_texts.items():
+        text_path = path.parent / file_name
+        try:
+            raw = text_path.read_bytes()
+            raw.decode("utf-8")
+        except (OSError, UnicodeDecodeError) as exc:
+            raise QtWebEngineDataError(
+                f"cannot read the Qt WebEngine license text {text_path}: {exc}"
+            ) from exc
+        if hashlib.sha256(raw).hexdigest() != pinned["sha256"]:
+            raise QtWebEngineDataError(
+                f"{text_path} does not match the sha256 recorded in {QTWEBENGINE_FILE}"
+            )
+        loaded[file_name] = _normalise_text(raw)
+
+    components: list[QtWebEngineComponent] = []
+    standard_texts: dict[str, str] = {}
+    for entry in entries:
+        name = entry["name"]
+        where = f"{name} in {QTWEBENGINE_FILE}"
+        obligation = entry.get("obligation")
+        shared = tuple(entry.get("shared_texts") or ())
+        file_name = entry.get("license_text_file")
+        problem = _qtwebengine_obligation_problem(entry)
+        if problem:
+            raise QtWebEngineDataError(f"{where}: {problem}")
+        if file_name is not None and file_name not in loaded:
+            raise QtWebEngineDataError(
+                f"{where} needs a license text that is not in its 'texts' table"
+            )
+        pointed = (
+            set() if file_name is None else set(_SHARED_TEXT_POINTER.findall(loaded[file_name]))
+        )
+        missing = sorted(pointed - set(shared))
+        if missing:
+            raise QtWebEngineDataError(
+                f"{where}: {file_name} points to {', '.join(missing)} under "
+                f"'{SHARED_TEXTS_TITLE}', which 'shared_texts' does not list"
+            )
+        if obligation == "text" and set(shared) - pointed:
+            raise QtWebEngineDataError(
+                f"{where}: 'shared_texts' lists {', '.join(sorted(set(shared) - pointed))}, "
+                f"but {file_name} has no line that points to it"
+            )
+        for ident in shared:
+            if ident == _APACHE_ID:
+                continue
+            standard = f"spdx-{ident}.txt"
+            if standard not in loaded:
+                raise QtWebEngineDataError(
+                    f"{where} refers to {standard}, which is not in the 'texts' table"
+                )
+            standard_texts[ident] = loaded[standard]
+        components.append(
+            QtWebEngineComponent(
+                name=name,
+                version=entry.get("version"),
+                chosen=entry["chosen"],
+                obligation=obligation,
+                shared_texts=shared,
+                copyright_lines=tuple(entry.get("copyright_lines") or ()),
+                text=None if file_name is None else loaded[file_name],
+                notice=entry.get("notice"),
+                note=entry.get("note"),
+            )
+        )
+    return QtWebEngineData(version, source, commit, tuple(components), standard_texts)
+
+
+_COMMENT_MARKS = re.compile(r"(?m)^[ \t]*(?://+|/\*+|\*+/?|#+)")
+
+
+def render_qtwebengine(
+    data: QtWebEngineData, printed: dict[str, str], terms_printed: dict[str, str]
+) -> list[str]:
+    """The lines of the Qt WebEngine section; *printed* and *terms_printed* as in render()."""
+    note = QTWEBENGINE_NOTE.format(
+        distribution=QTWEBENGINE_DISTRIBUTION,
+        version=data.version,
+        source=data.source,
+        commit=data.chromium_commit,
+    )
+    lines = ["", _RULE, QTWEBENGINE_TITLE, _RULE, note]
+
+    apache = [c for c in data.components if c.obligation == "shared-apache"]
+    if apache:
+        lines.extend(
+            [
+                "",
+                _THIN_RULE,
+                f"Components used under the Apache License 2.0 ({len(apache)})",
+                _THIN_RULE,
+                f"The text of the license is printed once, under \"{SHARED_TEXTS_TITLE}\".",
+                "",
+            ]
+        )
+        for component in apache:
+            lines.append(f"- {component.title}")
+            lines.extend(f"    {line}" for line in component.copyright_lines)
+            if component.notice:
+                lines.append("    NOTICE:")
+                lines.extend(f"    {line}" for line in component.notice.split("\n"))
+
+    public = [c for c in data.components if c.obligation == "public-domain"]
+    if public:
+        lines.extend(
+            ["", _THIN_RULE, f"Components in the public domain ({len(public)})", _THIN_RULE]
+        )
+        lines.extend(_wrap_list([component.title for component in public]))
+
+    for component in data.components:
+        if component.obligation not in ("text", "shared"):
+            continue
+        lines.extend(["", _THIN_RULE, component.title, _THIN_RULE])
+        lines.append(f"License: {component.chosen}")
+        if component.obligation == "shared":
+            ids = ", ".join(component.shared_texts)
+            lines.append(f"License text: {ids}, printed under \"{SHARED_TEXTS_TITLE}\".")
+        if component.note:
+            lines.extend(textwrap.wrap(component.note, width=78))
+        # Copyright lines that the text does not carry are printed above it.
+        body = "" if component.text is None else _squash(_COMMENT_MARKS.sub("", component.text))
+        lines.extend(
+            f"Copyright: {line}"
+            for line in component.copyright_lines
+            if _squash(line) not in body
+        )
+        if component.notice:
+            lines.append("NOTICE:")
+            lines.extend(component.notice.split("\n"))
+        if component.text is not None:
+            lines.append("")
+            _append_deduplicated(
+                lines,
+                f"license text of {component.title}",
+                component.text,
+                f"the license text of {component.title}, above",
+                printed,
+                terms_printed,
+            )
+    return lines
+
+
+def check_qtwebengine_texts(text: str) -> None:
+    """Raise SharedLicenseError when *text* points to a standard text that it does not print.
+
+    Reads the pointers that are in the written notices (lines of the license
+    texts, and the "License text:" lines of components without a text of their
+    own), so it does not depend on the list of texts render() has printed.
+    """
+    pointed = set(_SHARED_TEXT_POINTER.findall(text))
+    for listed in _SHARED_TEXT_LINE.findall(text):
+        pointed.update(listed.split(", "))
+    for ident in sorted(pointed):
+        title = APACHE_TITLE if ident == _APACHE_ID else ident
+        if f"\n--- {title} ---\n" not in text:
+            raise SharedLicenseError(
+                f"the notices point to {ident} under '{SHARED_TEXTS_TITLE}', "
+                "but that text is not printed there"
+            )
+
+
 def render(
     packages: list[Package],
     system_libraries: SystemLibraries | None = None,
     upstream_notice: str | None = None,
     rust_crates: Sequence[RustCrate] | None = None,
+    qtwebengine: QtWebEngineData | None = None,
 ) -> str:
     """The notices text. *upstream_notice* defaults to read_upstream_notice().
 
     A notice that is given must not be empty or only whitespace either.
     *rust_crates* (see collect_rust_crates()) adds the section of the Rust
-    crates linked into the Python packages.
+    crates linked into the Python packages, *qtwebengine* (see
+    load_qtwebengine_data()) the section of the components inside Qt WebEngine.
+    Pass *qtwebengine* whenever pyqt6-webengine-qt6 is among *packages*: its
+    entry tells the reader that those components follow further down.
     """
     if upstream_notice is None:
         upstream_notice = read_upstream_notice()
@@ -2682,7 +3067,22 @@ def render(
             )
         lines.extend(render_rust_crates(rust_crates, printed, terms_printed))
         apache_used = apache_used or needs_apache
+    standard_ids: list[str] = []
+    if qtwebengine is not None:
+        needs_apache = any(c.needs_apache for c in qtwebengine.components)
+        if needs_apache and shared_apache is None:
+            raise SharedLicenseError(
+                "components of Qt WebEngine are used under the Apache License 2.0, but "
+                "no component of this file carries that text to print once"
+            )
+        lines.extend(render_qtwebengine(qtwebengine, printed, terms_printed))
+        apache_used = apache_used or needs_apache
+        standard_ids = qtwebengine.referenced_texts
+    shared: list[tuple[str, str]] = []
     if apache_used and shared_apache is not None:
+        shared.append((APACHE_TITLE, shared_apache))
+    shared.extend((ident, qtwebengine.standard_texts[ident]) for ident in standard_ids)
+    if shared:
         lines.extend(
             [
                 "",
@@ -2690,13 +3090,12 @@ def render(
                 SHARED_TEXTS_TITLE,
                 _RULE,
                 "License texts that several components above refer to are printed here once.",
-                "",
-                f"--- {APACHE_TITLE} ---",
-                shared_apache,
             ]
         )
-        printed[LicenseText(APACHE_TITLE, shared_apache).digest] = (
-            f"the {APACHE_TITLE} under \"{SHARED_TEXTS_TITLE}\", above"
+    for title, shared_text in shared:
+        lines.extend(["", f"--- {title} ---", shared_text])
+        printed[LicenseText(title, shared_text).digest] = (
+            f"the {title} under \"{SHARED_TEXTS_TITLE}\", above"
         )
     source_lines = copyleft_source_lines(packages, system_libraries, rust_crates)
     if source_lines:
@@ -2707,7 +3106,10 @@ def render(
                 system_libraries, printed, apache_printed=apache_used and shared_apache is not None
             )
         )
-    return "\n".join(lines) + "\n"
+    result = "\n".join(lines) + "\n"
+    if qtwebengine is not None:
+        check_qtwebengine_texts(result)
+    return result
 
 
 _COMPONENTS_HEADING = re.compile(r"^Components \((\d+)\)$")
@@ -2774,7 +3176,12 @@ def build_notices(
     components.extend(collect_python_components(platform))
     components.extend(collect_packages(project, extras, build_tools))
     rust_crates = collect_rust_crates(collect_distributions(project, extras, build_tools))
-    return render(components, system_libraries, upstream_notice, rust_crates), components
+    qtwebengine = None
+    canonical = canonicalize_name(QTWEBENGINE_DISTRIBUTION)
+    if any(package.canonical_name == canonical for package in components):
+        qtwebengine = load_qtwebengine_data()
+    text = render(components, system_libraries, upstream_notice, rust_crates, qtwebengine)
+    return text, components
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -2831,6 +3238,7 @@ def main(argv: list[str] | None = None) -> int:
         PackedLicenseFileError,
         SharedLicenseError,
         RustCratesError,
+        QtWebEngineDataError,
     ) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
